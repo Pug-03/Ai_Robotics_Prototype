@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrack - ระบบพัฒนาบุคลากรองค์กร</title>
+    <meta name="description" content="ระบบติดตามและพัฒนาทักษะบุคลากรในองค์กร">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Page 1: Login & Organization Selection -->
+    <div id="login-page" class="page active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="45" stroke="url(#gradient1)" stroke-width="3" />
+                            <path d="M30 40 L50 60 L70 40" stroke="url(#gradient1)" stroke-width="3" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M30 60 L50 80 L70 60" stroke="url(#gradient1)" stroke-width="3" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <defs>
+                                <linearGradient id="gradient1" x1="0" y1="0" x2="100" y2="100">
+                                    <stop offset="0%" stop-color="#667eea" />
+                                    <stop offset="100%" stop-color="#764ba2" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h1 class="logo-text">SkillTrack</h1>
+                    <p class="tagline" data-i18n="tagline">ระบบพัฒนาบุคลากรองค์กร</p>
+                </div>
+
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email" data-i18n="login.emailLabel">อีเมล</label>
+                        <input type="email" id="login-email" data-i18n-placeholder="login.emailPlaceholder"
+                            placeholder="กรอกอีเมล" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-phone" data-i18n="login.phoneLabel">เบอร์โทรศัพท์</label>
+                        <input type="tel" id="login-phone" data-i18n-placeholder="login.phonePlaceholder"
+                            placeholder="กรอกเบอร์โทรศัพท์" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password" data-i18n="login.passwordLabel">รหัสผ่าน</label>
+                        <input type="password" id="login-password" data-i18n-placeholder="login.passwordPlaceholder"
+                            placeholder="กรอกรหัสผ่าน" required>
+                    </div>
+                    <button type="submit" class="btn-primary" data-i18n="btn.login">เข้าสู่ระบบ</button>
+                </form>
+
+                <div class="language-selector" aria-label="ตัวเลือกภาษา">
+                    <button type="button" class="btn-social lang-btn active" id="lang-th">ไทย</button>
+                    <button type="button" class="btn-social lang-btn" id="lang-en">English</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Organization Dashboard (HR/Admin View) -->
+    <div id="org-dashboard-page" class="page">
+        <div class="dashboard-container">
+            <header class="dashboard-header">
+                <div class="logo-small">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" stroke="url(#gradient2)" stroke-width="3" />
+                        <path d="M30 40 L50 60 L70 40" stroke="url(#gradient2)" stroke-width="3" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="gradient2" x1="0" y1="0" x2="100" y2="100">
+                                <stop offset="0%" stop-color="#667eea" />
+                                <stop offset="100%" stop-color="#764ba2" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>SkillTrack</span>
+                </div>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <span id="user-role">ผู้บริหาร</span>
+                        <span id="user-name">สวัสดี, <strong>ผู้ใช้</strong></span>
+                    </div>
+                    <button class="btn-logout" id="logout-btn" data-i18n="btn.logout">ออกจากระบบ</button>
+                </div>
+            </header>
+
+            <div class="org-section">
+                <h1 data-i18n="org.title">แดชบอร์ดองค์กร</h1>
+                <p class="subtitle" data-i18n="org.subtitle">ติดตามการพัฒนาบุคลากรของคุณ</p>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3 data-i18n="stats.totalEmployees">คนทั้งหมด</h3>
+                            <p class="stat-value" id="total-employees">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-content">
+                            <h3 data-i18n="stats.avgProgress">ความก้าวหน้าเฉลี่ย</h3>
+                            <p class="stat-value" id="avg-progress">0%</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <h3 data-i18n="stats.completedGoals">เป้าหมายที่สำเร็จ</h3>
+                            <p class="stat-value" id="completed-goals">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-content">
+                            <h3 data-i18n="stats.skillGaps">ช่องว่างทักษะ</h3>
+                            <p class="stat-value" id="skill-gaps">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="employees" data-i18n="tab.employees">บุคลากร</button>
+                    <button class="tab-btn" data-tab="skills" data-i18n="tab.skills">ทักษะองค์กร</button>
+                    <button class="tab-btn" data-tab="analytics" data-i18n="tab.analytics">วิเคราะห์</button>
+                    <button class="tab-btn" data-tab="settings" data-i18n="tab.settings">ตั้งค่า</button>
+                </div>
+
+                <!-- Tab: Employees -->
+                <div id="employees-tab" class="tab-content active">
+                    <div class="search-filter-section">
+                        <input type="text" id="employee-search" placeholder="ค้นหาบุคลากร..."
+                            class="search-input" aria-label="ค้นหาบุคลากร">
+                        <select id="department-filter" class="filter-input" aria-label="กรองตามแผนก">
+                            <option value="">ทั้งหมด</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="sales">Sales</option>
+                            <option value="hr">HR</option>
+                            <option value="marketing">Marketing</option>
+                        </select>
+                    </div>
+
+                    <div class="employees-table-container">
+                        <table class="employees-table" role="table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="table.name">ชื่อ</th>
+                                    <th data-i18n="table.phone">เบอร์โทรศัพท์</th>
+                                    <th data-i18n="table.role">ตำแหน่ง</th>
+                                    <th data-i18n="table.department">แผนก</th>
+                                    <th data-i18n="table.progress">ความก้าวหน้า</th>
+                                    <th data-i18n="table.skillGaps">ช่องว่างทักษะ</th>
+                                    <th data-i18n="table.actions">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employees-tbody">
+                                <!-- Will be populated by script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab: Skills Matrix -->
+                <div id="skills-tab" class="tab-content">
+                    <div class="skills-matrix-container">
+                        <h2 data-i18n="skills.matrix">เมทริกซ์ทักษะองค์กร</h2>
+                        <div class="skills-heatmap" id="skills-heatmap">
+                            <!-- Will be populated by script.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Analytics -->
+                <div id="analytics-tab" class="tab-content">
+                    <div class="analytics-grid">
+                        <div class="chart-container">
+                            <h3 data-i18n="analytics.progress">ความก้าวหน้าโดยรวม</h3>
+                            <div class="progress-chart" id="org-progress-chart">
+                                <svg viewBox="0 0 200 200" class="circular-chart">
+                                    <circle cx="100" cy="100" r="90" fill="none" stroke="#2a2a40"
+                                        stroke-width="12" />
+                                    <circle id="org-progress-circle" cx="100" cy="100" r="90" fill="none"
+                                        stroke="url(#gradient3)" stroke-width="12" stroke-linecap="round"
+                                        transform="rotate(-90 100 100)" stroke-dasharray="565.48"
+                                        stroke-dashoffset="565.48" />
+                                    <text x="100" y="100" text-anchor="middle" dy="0.3em" class="chart-text"
+                                        id="org-progress-text">0%</text>
+                                    <defs>
+                                        <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#667eea" />
+                                            <stop offset="100%" stop-color="#764ba2" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3 data-i18n="analytics.topSkills">ทักษะชั้นนำ</h3>
+                            <div class="bar-chart" id="top-skills-chart">
+                                <!-- Will be populated by script.js -->
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3 data-i18n="analytics.skillGaps">ช่องว่างทักษะชั้นนำ</h3>
+                            <div class="bar-chart" id="skill-gaps-chart">
+                                <!-- Will be populated by script.js -->
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3 data-i18n="analytics.goalsCompletion">การสำเร็จเป้าหมาย</h3>
+                            <div class="bar-chart" id="goals-chart">
+                                <!-- Will be populated by script.js -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Settings -->
+                <div id="settings-tab" class="tab-content">
+                    <div class="settings-section">
+                        <h2 data-i18n="settings.organization">ตั้งค่าองค์กร</h2>
+                        <form id="org-settings-form">
+                            <div class="form-group">
+                                <label for="org-name" data-i18n="settings.orgName">ชื่อองค์กร</label>
+                                <input type="text" id="org-name" placeholder="ชื่อองค์กร" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="org-industry" data-i18n="settings.industry">อุตสาหกรรม</label>
+                                <select id="org-industry">
+                                    <option value="technology">เทคโนโลยี</option>
+                                    <option value="finance">การเงิน</option>
+                                    <option value="healthcare">สุขภาพ</option>
+                                    <option value="manufacturing">ผลิตการ</option>
+                                    <option value="retail">ค้าปลีก</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary" data-i18n="btn.save">บันทึก</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Employee Profile & Development Plan -->
+    <div id="employee-profile-page" class="page">
+        <div class="dashboard-container">
+            <header class="dashboard-header">
+                <button class="btn-back" id="back-to-dashboard" data-i18n="btn.back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                    </svg>
+                    กลับ
+                </button>
+                <div class="logo-small">
+                    <span>SkillTrack</span>
+                </div>
+                <button class="btn-logout" id="logout-btn-2" data-i18n="btn.logout">ออกจากระบบ</button>
+            </header>
+
+            <div class="profile-section">
+                <!-- Employee Header -->
+                <div class="employee-header">
+                    <div class="employee-avatar" id="employee-avatar"></div>
+                    <div class="employee-info">
+                        <h1 id="employee-name"></h1>
+                        <p id="employee-role"></p>
+                        <p id="employee-department"></p>
+                    </div>
+                    <div class="employee-stats">
+                        <div class="stat">
+                            <span class="stat-label" data-i18n="stats.joinDate">วันเริ่มงาน</span>
+                            <span class="stat-value" id="employee-join-date"></span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label" data-i18n="stats.yearsExp">ปีประสบการณ์</span>
+                            <span class="stat-value" id="employee-experience"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="profile-tabs">
+                    <button class="tab-btn active" data-tab="skills" data-i18n="tab.skills">ทักษะ</button>
+                    <button class="tab-btn" data-tab="goals" data-i18n="tab.goals">เป้าหมาย</button>
+                    <button class="tab-btn" data-tab="progress" data-i18n="tab.progress">ความก้าวหน้า</button>
+                    <button class="tab-btn" data-tab="recommendations" data-i18n="tab.recommendations">คำแนะนำ</button>
+                </div>
+
+                <!-- Skills Tab -->
+                <div id="skills-tab-profile" class="tab-content active">
+                    <div class="skills-section">
+                        <h2 data-i18n="skills.current">ทักษะปัจจุบัน</h2>
+                        <div class="skill-grid" id="current-skills-grid">
+                            <!-- Will be populated by script.js -->
+                        </div>
+
+                        <h2 style="margin-top: 2rem;" data-i18n="skills.target">ทักษะเป้าหมาย</h2>
+                        <div class="skill-grid" id="target-skills-grid">
+                            <!-- Will be populated by script.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goals Tab -->
+                <div id="goals-tab-profile" class="tab-content">
+                    <div class="goals-section">
+                        <h2 data-i18n="goals.developmentPlan">แผนการพัฒนา</h2>
+                        <div class="goals-list" id="goals-list">
+                            <!-- Will be populated by script.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Tab -->
+                <div id="progress-tab-profile" class="tab-content">
+                    <div class="progress-section">
+                        <h2 data-i18n="progress.timeline">ลำดับเวลาความก้าวหน้า</h2>
+                        <div class="progress-timeline" id="progress-timeline">
+                            <!-- Will be populated by script.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Tab -->
+                <div id="recommendations-tab-profile" class="tab-content">
+                    <div class="recommendations-section">
+                        <h2 data-i18n="recommendations.title">คำแนะนำการพัฒนา</h2>
+                        <div class="recommendations-list" id="recommendations-list">
+                            <!-- Will be populated by script.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Employee Personal Dashboard (Self View) -->
+    <div id="employee-dashboard-page" class="page">
+        <div class="dashboard-container">
+            <header class="dashboard-header">
+                <div class="logo-small">
+                    <span>SkillTrack</span>
+                </div>
+                <div class="user-menu">
+                    <span id="emp-user-name">สวัสดี, <strong>ผู้ใช้</strong></span>
+                    <button class="btn-logout" id="logout-btn-3" data-i18n="btn.logout">ออกจากระบบ</button>
+                </div>
+            </header>
+
+            <div class="my-development-section">
+                <h1 data-i18n="myDevelopment.title">แผนพัฒนาของฉัน</h1>
+                <p class="subtitle" data-i18n="myDevelopment.subtitle">ติดตามความก้าวหน้าด้านทักษะของคุณ</p>
+
+                <!-- Progress Summary -->
+                <div class="progress-summary">
+                    <div class="progress-card">
+                        <h3 data-i18n="myDevelopment.overallProgress">ความก้าวหน้าโดยรวม</h3>
+                        <div class="circular-progress" id="my-progress-circle">
+                            <svg viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="#2a2a40"
+                                    stroke-width="12" />
+                                <circle id="my-progress-indicator" cx="100" cy="100" r="90" fill="none"
+                                    stroke="url(#gradient4)" stroke-width="12" stroke-linecap="round"
+                                    transform="rotate(-90 100 100)" stroke-dasharray="565.48"
+                                    stroke-dashoffset="565.48" />
+                                <text x="100" y="100" text-anchor="middle" dy="0.3em" class="chart-text"
+                                    id="my-progress-percent">0%</text>
+                                <defs>
+                                    <linearGradient id="gradient4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#667eea" />
+                                        <stop offset="100%" stop-color="#764ba2" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="progress-card">
+                        <h3 data-i18n="myDevelopment.skillsAcquired">ทักษะที่ได้มา</h3>
+                        <p class="card-value" id="acquired-skills">0</p>
+                        <p class="card-label" data-i18n="myDevelopment.outOf">จาก <span id="total-target-skills">0</span></p>
+                    </div>
+
+                    <div class="progress-card">
+                        <h3 data-i18n="myDevelopment.goalsCompleted">เป้าหมายที่สำเร็จ</h3>
+                        <p class="card-value" id="my-completed-goals">0</p>
+                        <p class="card-label" data-i18n="myDevelopment.outOf">จาก <span id="my-total-goals">0</span></p>
+                    </div>
+
+                    <div class="progress-card">
+                        <h3 data-i18n="myDevelopment.nextMilestone">ไมล์สโตนถัดไป</h3>
+                        <p class="card-value" id="next-milestone">-</p>
+                    </div>
+                </div>
+
+                <!-- Skills Development -->
+                <div class="skills-development-section">
+                    <h2 data-i18n="myDevelopment.skillsProgress">ความก้าวหน้าของทักษะ</h2>
+                    <div class="skill-progress-list" id="my-skill-progress-list">
+                        <!-- Will be populated by script.js -->
+                    </div>
+                </div>
+
+                <!-- Goals & Milestones -->
+                <div class="goals-milestones-section">
+                    <h2 data-i18n="myDevelopment.goals">เป้าหมายและไมล์สโตน</h2>
+                    <div class="goals-milestones-list" id="my-goals-milestones">
+                        <!-- Will be populated by script.js -->
+                    </div>
+                </div>
+
+                <!-- Personalized Recommendations -->
+                <div class="personalized-recommendations-section">
+                    <h2 data-i18n="myDevelopment.personalizedRecommendations">คำแนะนำส่วนตัว</h2>
+                    <div class="recommendations-cards" id="my-recommendations">
+                        <!-- Will be populated by script.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
